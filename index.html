@@ -1,772 +1,689 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FANTASTIK — Global Import & Export</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  /* ============ RESET & VARIABLES ============ */
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --navy: #0B2A5B;
-    --navy-2: #123B7D;
-    --blue: #1668C7;
-    --blue-light: #EAF2FC;
-    --gold: #C9A24B;
-    --gold-2: #E2C27A;
-    --text: #333B49;
-    --muted: #6B7482;
-    --bg: #FFFFFF;
-    --bg-alt: #F5F7FA;
-    --line: #E3E8EF;
-    --green: #1FAF57;
-    --font-h: 'Montserrat', Arial, sans-serif;
-    --font-b: 'Open Sans', Arial, sans-serif;
-    --shadow: 0 6px 24px rgba(11,42,91,.10);
-    --shadow-lg: 0 16px 44px rgba(11,42,91,.16);
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-b);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    overflow-x: hidden;
-    font-size: 16px;
-  }
-  a { text-decoration: none; color: inherit; }
-  img { display: block; max-width: 100%; }
-  ::selection { background: var(--gold); color: var(--navy); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b2a5b" />
+  <meta name="description" content="Fantastic Effort Trading LLC is an Oman-based industrial trading company focused on sourcing and supplying industrial spare parts and equipment for key industries." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fantastic | Fantastic Effort Trading LLC" />
+  <meta property="og:description" content="Global sourcing. Reliable industrial supply. Based in the Sultanate of Oman." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1600&auto=format&fit=crop" />
 
-  /* ============ NAVBAR ============ */
-  .navbar {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 1000;
-    padding: 18px 60px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--line);
-    transition: all 0.3s;
-  }
-  .navbar.scrolled {
-    padding: 12px 60px;
-    box-shadow: var(--shadow);
-  }
-  .logo {
-    font-family: var(--font-h);
-    font-size: 26px; font-weight: 800;
-    letter-spacing: 1px;
-    color: var(--navy);
-  }
-  .logo span { color: var(--gold); }
-  .nav-links { display: flex; gap: 35px; align-items: center; }
-  .nav-links a {
-    font-family: var(--font-h);
-    font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase;
-    color: var(--text); position: relative; transition: color 0.3s;
-    font-weight: 600;
-  }
-  .nav-links a::after {
-    content: ''; position: absolute; left: 0; bottom: -6px;
-    width: 0; height: 2px; background: var(--gold);
-    transition: width 0.3s ease;
-  }
-  .nav-links a:hover { color: var(--navy); }
-  .nav-links a:hover::after { width: 100%; }
-  .btn-gold {
-    padding: 12px 28px; border-radius: 6px;
-    background: var(--gold);
-    color: var(--navy); font-family: var(--font-h);
-    font-weight: 700; letter-spacing: 0.5px;
-    font-size: 12px; text-transform: uppercase; border: none; cursor: pointer;
-    transition: all 0.3s ease;
-  }
-  .btn-gold:hover {
-    background: var(--gold-2);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(201, 162, 75, 0.35);
-  }
+  <title>Fantastic | Fantastic Effort Trading LLC — Industrial Supply</title>
 
-  /* ============ HERO ============ */
-  .hero {
-    min-height: 85vh;
-    display: flex; align-items: center;
-    position: relative;
-    padding: 130px 60px 80px;
-    background:
-      linear-gradient(rgba(255,255,255,0.92), rgba(245,247,250,0.88)),
-      url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero-content { max-width: 750px; position: relative; z-index: 2; }
-  .hero-tag {
-    display: inline-block; padding: 8px 18px;
-    background: var(--blue-light);
-    color: var(--blue);
-    font-family: var(--font-h);
-    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-    font-weight: 700; margin-bottom: 25px;
-    border-radius: 4px;
-  }
-  .hero h1 {
-    font-family: var(--font-h);
-    font-size: clamp(38px, 5.5vw, 64px);
-    font-weight: 800; line-height: 1.2;
-    color: var(--navy);
-    margin-bottom: 20px;
-  }
-  .hero h1 .gold { color: var(--gold); }
-  .hero p {
-    font-size: 17px; color: var(--muted);
-    max-width: 580px; margin-bottom: 40px;
-    line-height: 1.8;
-  }
-  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn-outline {
-    padding: 12px 28px; border-radius: 6px;
-    background: transparent;
-    border: 2px solid var(--navy);
-    color: var(--navy); font-family: var(--font-h);
-    font-weight: 700; letter-spacing: 0.5px;
-    font-size: 12px; text-transform: uppercase; cursor: pointer;
-    transition: all 0.3s ease;
-  }
-  .btn-outline:hover {
-    background: var(--navy);
-    color: #fff;
-  }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  /* ============ STATS BAR ============ */
-  .stats-bar {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    background: var(--navy);
-    color: #fff;
-  }
-  .stat-item {
-    padding: 40px 30px; text-align: center;
-    border-right: 1px solid rgba(255,255,255,0.15);
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-item h3 {
-    font-family: var(--font-h);
-    font-size: 42px; font-weight: 800;
-    line-height: 1; margin-bottom: 8px;
-    color: var(--gold-2);
-  }
-  .stat-item p {
-    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
-    opacity: 0.85;
-  }
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  /* ============ SECTION TITLES ============ */
-  .section { padding: 100px 60px; }
-  .section-head {
-    text-align: center; margin-bottom: 60px;
-  }
-  .section-head .tag {
-    display: inline-block;
-    color: var(--blue);
-    font-family: var(--font-h);
-    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
-    font-weight: 700; margin-bottom: 15px;
-  }
-  .section-head h2 {
-    font-family: var(--font-h);
-    font-size: clamp(30px, 4vw, 46px);
-    font-weight: 800; color: var(--navy);
-    line-height: 1.2;
-  }
-  .section-head h2 .gold { color: var(--gold); }
-  .section-head p {
-    color: var(--muted); max-width: 600px;
-    margin: 18px auto 0; font-size: 16px;
-  }
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 
-  /* ============ 2x2 SERVICES GRID ============ */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Fantastic Effort Trading LLC",
+    "alternateName": "Fantastic",
+    "description": "Oman-based international trading company focused on industrial spare parts and equipment.",
+    "telephone": "+96890646418",
+    "areaServed": "Sultanate of Oman and the region",
+    "knowsAbout": [
+      "Industrial spare parts",
+      "Mechanical components",
+      "Electrical and instrumentation supplies",
+      "Pumps and valves",
+      "Bearings and power transmission",
+      "Hydraulic and pneumatic components",
+      "Industrial machinery spare parts"
+    ]
   }
-  .service-card {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 40px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .service-card::before {
-    content: ''; position: absolute; top: 0; left: 0;
-    width: 4px; height: 0; background: var(--gold);
-    transition: height 0.3s ease;
-  }
-  .service-card:hover {
-    border-color: var(--gold);
-    box-shadow: var(--shadow);
-    transform: translateY(-4px);
-  }
-  .service-card:hover::before { height: 100%; }
-  .service-icon {
-    width: 56px; height: 56px; border-radius: 50%;
-    background: var(--blue-light);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--blue); margin-bottom: 22px;
-  }
-  .service-card h3 {
-    font-family: var(--font-h);
-    font-size: 22px; font-weight: 700;
-    margin-bottom: 12px; color: var(--navy);
-  }
-  .service-card p {
-    color: var(--muted); font-size: 15px; line-height: 1.7;
-  }
-
-  /* ============ 2x2 PRODUCTS GRID ============ */
-  .products-section { background: var(--bg-alt); }
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-  }
-  .product-card {
-    background: var(--bg);
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    transition: all 0.3s ease;
-  }
-  .product-card:hover {
-    box-shadow: var(--shadow);
-    transform: translateY(-4px);
-  }
-  .product-img {
-    height: 240px;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-  }
-  .product-img::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, transparent 50%, rgba(11,42,91,0.6) 100%);
-  }
-  .product-img .tag {
-    position: absolute; top: 16px; left: 16px; z-index: 2;
-    padding: 6px 14px; border-radius: 4px;
-    background: var(--gold);
-    color: var(--navy); font-family: var(--font-h);
-    font-size: 11px; font-weight: 700;
-    letter-spacing: 1px; text-transform: uppercase;
-  }
-  .product-info { padding: 24px; }
-  .product-info h3 {
-    font-family: var(--font-h);
-    font-size: 20px; font-weight: 700;
-    margin-bottom: 8px; color: var(--navy);
-  }
-  .product-info p {
-    color: var(--muted); font-size: 14px;
-  }
-  .product-meta {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 18px; padding-top: 15px;
-    border-top: 1px solid var(--line);
-  }
-  .product-meta .price {
-    color: var(--navy); font-weight: 700; font-size: 15px;
-    font-family: var(--font-h);
-  }
-  .product-meta .rating { color: var(--gold); letter-spacing: 2px; }
-
-  /* ============ WHY US ============ */
-  .why-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;
-  }
-  .why-card {
-    padding: 35px 30px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    transition: all 0.3s;
-  }
-  .why-card:hover {
-    border-color: var(--gold);
-    box-shadow: var(--shadow);
-  }
-  .why-card .icon {
-    width: 50px; height: 50px; border-radius: 50%;
-    background: var(--blue-light);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--blue); margin-bottom: 20px;
-  }
-  .why-card h3 {
-    font-family: var(--font-h);
-    font-size: 20px; font-weight: 700; margin-bottom: 10px;
-    color: var(--navy);
-  }
-  .why-card p { color: var(--muted); font-size: 15px; }
-
-  /* ============ CTA BANNER ============ */
-  .cta-banner {
-    padding: 80px 60px;
-    background:
-      linear-gradient(rgba(11,42,91,0.92), rgba(11,42,91,0.92)),
-      url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
-    text-align: center; color: #fff;
-  }
-  .cta-banner h2 {
-    font-family: var(--font-h);
-    font-size: clamp(28px, 4vw, 46px);
-    font-weight: 800;
-    margin-bottom: 15px;
-  }
-  .cta-banner p {
-    opacity: 0.9; max-width: 550px; margin: 0 auto 30px;
-  }
-  .btn-white {
-    padding: 14px 36px; border-radius: 6px;
-    background: var(--gold);
-    color: var(--navy); font-family: var(--font-h);
-    font-weight: 700; letter-spacing: 0.5px;
-    font-size: 12px; text-transform: uppercase; border: none; cursor: pointer;
-    transition: all 0.3s;
-  }
-  .btn-white:hover {
-    background: var(--gold-2);
-    transform: translateY(-2px);
-  }
-
-  /* ============ CONTACT FORM ============ */
-  .contact-section {
-    padding: 100px 60px;
-    background: var(--bg-alt);
-  }
-  .contact-container {
-    max-width: 800px; margin: 0 auto;
-    background: var(--bg);
-    padding: 50px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-  }
-  .contact-container h2 {
-    font-family: var(--font-h);
-    font-size: 34px; text-align: center;
-    font-weight: 800; color: var(--navy);
-    margin-bottom: 8px;
-  }
-  .contact-container > p {
-    text-align: center; color: var(--muted);
-    margin-bottom: 35px;
-  }
-  .form-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-  }
-  .form-group { display: flex; flex-direction: column; }
-  .form-group.full { grid-column: 1 / -1; }
-  .form-group label {
-    font-family: var(--font-h);
-    font-size: 12px; font-weight: 700;
-    letter-spacing: 0.5px; text-transform: uppercase;
-    color: var(--navy); margin-bottom: 8px;
-  }
-  .form-group input,
-  .form-group textarea,
-  .form-group select {
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    font-family: var(--font-b);
-    font-size: 14px;
-    color: var(--text);
-    background: var(--bg);
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .form-group input:focus,
-  .form-group textarea:focus,
-  .form-group select:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(22, 104, 199, 0.1);
-  }
-  .form-group textarea {
-    resize: vertical; min-height: 120px;
-  }
-  .form-submit {
-    grid-column: 1 / -1;
-    margin-top: 10px;
-  }
-  .form-submit button {
-    width: 100%; padding: 16px;
-    background: var(--navy); color: #fff;
-    border: none; border-radius: 6px;
-    font-family: var(--font-h);
-    font-size: 14px; font-weight: 700;
-    letter-spacing: 0.5px; text-transform: uppercase;
-    cursor: pointer; transition: all 0.3s;
-  }
-  .form-submit button:hover {
-    background: var(--navy-2);
-    box-shadow: 0 8px 20px rgba(11, 42, 91, 0.25);
-  }
-
-  /* ============ FOOTER ============ */
-  footer {
-    background: var(--navy);
-    color: #fff;
-    padding: 60px 60px 30px;
-  }
-  .footer-top {
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px; margin-bottom: 50px;
-  }
-  .footer-brand .logo { color: #fff; font-size: 26px; }
-  .footer-brand .logo span { color: var(--gold); }
-  .footer-brand p {
-    color: rgba(255,255,255,0.7); font-size: 14px;
-    margin-top: 15px; max-width: 300px; line-height: 1.8;
-  }
-  .footer-col h4 {
-    font-family: var(--font-h);
-    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 20px;
-  }
-  .footer-col ul { list-style: none; }
-  .footer-col li { margin-bottom: 10px; }
-  .footer-col a {
-    color: rgba(255,255,255,0.7); font-size: 14px;
-    transition: color 0.3s;
-  }
-  .footer-col a:hover { color: var(--gold-2); }
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 25px; text-align: center;
-    color: rgba(255,255,255,0.5); font-size: 13px;
-  }
-
-  /* ============ REVEAL ANIMATION ============ */
-  .reveal {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 992px) {
-    .navbar { padding: 16px 24px; }
-    .navbar.scrolled { padding: 12px 24px; }
-    .nav-links { display: none; }
-    .hero { padding: 100px 24px 60px; }
-    .section { padding: 70px 24px; }
-    .services-grid, .products-grid { grid-template-columns: 1fr; }
-    .why-grid { grid-template-columns: 1fr; }
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-    .stat-item:nth-child(2) { border-right: none; }
-    .form-grid { grid-template-columns: 1fr; }
-    .contact-container { padding: 30px 20px; }
-    .footer-top { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 600px) {
-    .stats-bar { grid-template-columns: 1fr; }
-    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
-    .footer-top { grid-template-columns: 1fr; }
-    .hero-actions { flex-direction: column; }
-    .hero-actions button { width: 100%; }
-  }
-</style>
+  </script>
 </head>
+
 <body>
 
-<!-- ============ NAVBAR ============ -->
-<nav class="navbar" id="navbar">
-  <a href="#" class="logo">FANTAS<span>TIK</span></a>
-  <div class="nav-links">
-    <a href="#services">Services</a>
-    <a href="#products">Products</a>
-    <a href="#why">Why Us</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <button class="btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero-content reveal">
-    <span class="hero-tag">Global Import & Export</span>
-    <h1>Connecting Markets,<br>Delivering <span class="gold">Excellence</span></h1>
-    <p>Premium maritime logistics and trade solutions across the Middle East and beyond. From port to door, we handle your cargo with precision and care.</p>
-    <div class="hero-actions">
-      <button class="btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
-      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
-    </div>
-  </div>
-</section>
+<header class="site-header" id="top">
+  <nav class="navbar container" id="navbar" aria-label="Main navigation">
 
-<!-- ============ STATS BAR ============ -->
-<section class="stats-bar reveal">
-  <div class="stat-item"><h3>15+</h3><p>Global Ports</p></div>
-  <div class="stat-item"><h3>100,000</h3><p>Happy Clients</p></div>
-  <div class="stat-item"><h3>99%</h3><p>On-Time Delivery</p></div>
-  <div class="stat-item"><h3>24/7</h3><p>Dedicated Support</p></div>
-</section>
+    <a class="brand" href="#home" aria-label="Fantastic home">
+      <span class="brand-main">FANTAS<span class="brand-accent">TIC</span></span>
+      <span class="brand-sub">FANTASTIC EFFORT TRADING LLC</span>
+    </a>
 
-<!-- ============ SERVICES (2x2) ============ -->
-<section class="section" id="services">
-  <div class="section-head reveal">
-    <span class="tag">What We Do</span>
-    <h2>Comprehensive <span class="gold">Logistics</span> Solutions</h2>
-    <p>End-to-end supply chain management tailored to your business needs.</p>
-  </div>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <div class="service-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      </div>
-      <h3>Import Management</h3>
-      <p>Full-service import solutions including supplier sourcing, customs clearance, and door-to-door delivery across the UAE and GCC.</p>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-      </div>
-      <h3>Export Solutions</h3>
-      <p>Expand your reach globally with our expert export documentation, packaging, and freight forwarding services.</p>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20"/></svg>
-      </div>
-      <h3>Ocean Freight</h3>
-      <p>FCL and LCL container shipping with priority booking and real-time satellite tracking across all major trade routes.</p>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3>Customs & Compliance</h3>
-      <p>100% compliant customs brokerage ensuring your goods clear borders quickly and without unexpected delays.</p>
-    </div>
-  </div>
-</section>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
 
-<!-- ============ PRODUCTS (2x2) ============ -->
-<section class="section products-section" id="products">
-  <div class="section-head reveal">
-    <span class="tag">Featured Routes</span>
-    <h2>Premium <span class="gold">Trade Lanes</span></h2>
-    <p>Specialized freight corridors connecting key global markets.</p>
-  </div>
-  <div class="products-grid">
-    <div class="product-card reveal">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=800&auto=format&fit=crop')">
-        <span class="tag">Direct</span>
-      </div>
-      <div class="product-info">
-        <h3>Asia — Middle East</h3>
-        <p>High-volume container shipping with weekly departures from Shanghai, Ningbo, and Shenzhen.</p>
-        <div class="product-meta">
-          <span class="price">From $1,200 / TEU</span>
-          <span class="rating">★★★★★</span>
-        </div>
-      </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#industries">Industries</a>
+      <a href="#capabilities">Products &amp; Supply</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-mobile-cta" href="#contact">Request a Quote</a>
     </div>
-    <div class="product-card reveal">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1590343027553-1c34212f8d1b?q=80&w=800&auto=format&fit=crop')">
-        <span class="tag">Popular</span>
-      </div>
-      <div class="product-info">
-        <h3>Europe — UAE</h3>
-        <p>Reliable sea freight from Rotterdam, Hamburg, and Antwerp to Jebel Ali Port with full customs support.</p>
-        <div class="product-meta">
-          <span class="price">From $1,800 / TEU</span>
-          <span class="rating">★★★★★</span>
-        </div>
-      </div>
-    </div>
-    <div class="product-card reveal">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1559297434-fae8a1916a79?q=80&w=800&auto=format&fit=crop')">
-        <span class="tag">Premium</span>
-      </div>
-      <div class="product-info">
-        <h3>USA — GCC</h3>
-        <p>Transatlantic service with priority berthing and expedited clearance for time-sensitive cargo.</p>
-        <div class="product-meta">
-          <span class="price">From $2,400 / FEU</span>
-          <span class="rating">★★★★★</span>
-        </div>
-      </div>
-    </div>
-    <div class="product-card reveal">
-      <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=800&auto=format&fit=crop')">
-        <span class="tag">Global</span>
-      </div>
-      <div class="product-info">
-        <h3>White-Glove Freight</h3>
-        <p>Bespoke logistics for high-value and sensitive cargo with dedicated account management.</p>
-        <div class="product-meta">
-          <span class="price">Custom Quote</span>
-          <span class="rating">★★★★★</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ WHY US ============ -->
-<section class="section" id="why">
-  <div class="section-head reveal">
-    <span class="tag">The Fantastik Advantage</span>
-    <h2>Why the Industry <span class="gold">Trusts Us</span></h2>
-  </div>
-  <div class="why-grid">
-    <div class="why-card reveal">
-      <div class="icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 7h7l-5.7 4.4 2.2 7L12 16l-6 4.4 2.2-7L2.5 9h7z"/></svg>
-      </div>
-      <h3>Certified Compliance</h3>
-      <p>Fully licensed and compliant with international trade regulations across all operating jurisdictions.</p>
-    </div>
-    <div class="why-card reveal">
-      <div class="icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
-      </div>
-      <h3>Global Network</h3>
-      <p>Established partnerships with major carriers and port authorities worldwide for seamless operations.</p>
-    </div>
-    <div class="why-card reveal">
-      <div class="icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3>Insured & Secured</h3>
-      <p>Comprehensive cargo insurance and 24/7 monitoring ensure complete peace of mind for your shipments.</p>
-    </div>
-  </div>
-</section>
+    <a class="btn btn-gold nav-cta" href="#contact">
+      Request a Quote <span aria-hidden="true">↗</span>
+    </a>
 
-<!-- ============ CTA BANNER ============ -->
-<section class="cta-banner reveal">
-  <h2>Ready to Ship With Confidence?</h2>
-  <p>Get a tailored quote from our logistics experts within 24 hours.</p>
-  <button class="btn-white" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote</button>
-</section>
+  </nav>
+</header>
 
-<!-- ============ CONTACT FORM ============ -->
-<section class="contact-section" id="contact">
-  <div class="contact-container reveal">
-    <h2>Send Us a Message</h2>
-    <p>Fill out the form below and our team will get back to you shortly.</p>
-    <form id="contactForm" onsubmit="handleSubmit(event)">
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <input type="text" id="name" placeholder="John Doe" required />
+<main id="main">
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-content reveal">
+
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          OMAN · INDUSTRIAL TRADING &amp; SUPPLY
+        </span>
+
+        <h1>
+          Global Sourcing.<br />
+          <span class="gold-text">Reliable Supply.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Connecting industrial requirements with dependable sourcing solutions for spare parts, components and equipment.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#contact">
+            Send an Inquiry <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="btn btn-outline-light" href="#capabilities">
+            Explore Our Supply Range
+          </a>
         </div>
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="john@company.com" required />
+
+        <div class="hero-note">
+          <span class="hero-note-line"></span>
+          <span>Industrial supply support from the Sultanate of Oman</span>
         </div>
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" placeholder="+971 50 123 4567" />
-        </div>
-        <div class="form-group">
-          <label for="subject">Subject</label>
-          <select id="subject" required>
-            <option value="">Select a topic</option>
-            <option value="import">Import Inquiry</option>
-            <option value="export">Export Inquiry</option>
-            <option value="freight">Freight Quote</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label for="message">Your Message</label>
-          <textarea id="message" placeholder="Tell us about your shipment requirements..." required></textarea>
-        </div>
-        <div class="form-submit">
-          <button type="submit">Send Message</button>
+
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll to company overview">
+      <span></span> SCROLL TO EXPLORE
+    </a>
+  </section>
+
+  <!-- COMPANY FACTS -->
+  <section class="facts-strip" aria-label="Company focus">
+    <div class="container facts-grid">
+
+      <div class="fact-item reveal">
+        <span class="fact-value">OMAN</span>
+        <span class="fact-label">Company Base</span>
+      </div>
+
+      <div class="fact-item reveal">
+        <span class="fact-value">04</span>
+        <span class="fact-label">Industries Served</span>
+      </div>
+
+      <div class="fact-item reveal">
+        <span class="fact-value">06</span>
+        <span class="fact-label">Supply Categories</span>
+      </div>
+
+      <div class="fact-item reveal">
+        <span class="fact-value">B2B</span>
+        <span class="fact-label">Industrial Trading</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-image" role="img" aria-label="Industrial logistics and supply operations"></div>
+
+        <div class="image-caption">
+          <span class="caption-mark">F</span>
+          <span>
+            <strong>Fantastic Effort Trading LLC</strong>
+            <small>Sultanate of Oman</small>
+          </span>
         </div>
       </div>
-    </form>
-  </div>
-</section>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a href="#" class="logo">FANTAS<span>TIK</span></a>
-      <p>Your trusted partner for global import and export solutions. Moving cargo with precision across the Middle East and beyond.</p>
+      <div class="about-copy reveal">
+
+        <span class="section-kicker">WHO WE ARE</span>
+
+        <h2>
+          Your Partner for
+          <span class="gold-text">Industrial Supply</span>
+        </h2>
+
+        <p class="lead-copy">
+          Fantastic Effort Trading LLC is an Oman-based international trading company focused on supplying industrial spare parts and equipment for key industries in the region.
+        </p>
+
+        <p>
+          We support industrial supply requirements across mechanical, electrical, flow-control, transmission and machinery-related categories. Our approach is centred on understanding each inquiry and identifying products that match the stated technical requirements.
+        </p>
+
+        <div class="about-points">
+          <div class="about-point">
+            <span class="check-icon">✓</span>
+            <span>Industrial components and replacement parts</span>
+          </div>
+
+          <div class="about-point">
+            <span class="check-icon">✓</span>
+            <span>Product sourcing based on technical requirements</span>
+          </div>
+
+          <div class="about-point">
+            <span class="check-icon">✓</span>
+            <span>Supply support for key industrial sectors</span>
+          </div>
+        </div>
+
+        <a class="text-link" href="#contact">
+          Discuss Your Requirement <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Services</h4>
-      <ul>
-        <li><a href="#">Ocean Freight</a></li>
-        <li><a href="#">Air Freight</a></li>
-        <li><a href="#">Customs Clearance</a></li>
-        <li><a href="#">Warehousing</a></li>
-      </ul>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section industries-section" id="industries">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="section-kicker">OUR EXPERTISE</span>
+
+        <h2>
+          Industries <span class="gold-text">We Serve</span>
+        </h2>
+
+        <p>
+          Supporting industrial operations with focused sourcing and supply solutions across key sectors.
+        </p>
+      </div>
+
+      <div class="industry-grid">
+
+        <article class="industry-card industry-oil reveal">
+          <div class="industry-number">01</div>
+
+          <div class="industry-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 39h32M13 39V18h22v21M18 18V9h12v9M18 25h12M18 31h12M24 9V4M20 4h8"/>
+              <path d="M35 18l5-8 3 8"/>
+            </svg>
+          </div>
+
+          <h3>Oil, Gas &amp; Petrochemical</h3>
+
+          <p>
+            Industrial components and spare parts for oil, gas and petrochemical-related operations.
+          </p>
+
+          <a href="#contact" aria-label="Enquire about oil, gas and petrochemical supply">
+            Enquire <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="industry-card industry-mining reveal">
+          <div class="industry-number">02</div>
+
+          <div class="industry-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M5 39l12-19 7 10 6-8 13 17H5zM17 20l4-8 7 8M8 39h32"/>
+              <path d="M33 10l4-5 4 5M37 5v9"/>
+            </svg>
+          </div>
+
+          <h3>Mining Industry</h3>
+
+          <p>
+            Supply categories supporting machinery, equipment and industrial maintenance needs.
+          </p>
+
+          <a href="#contact" aria-label="Enquire about mining industry supply">
+            Enquire <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="industry-card industry-steel reveal">
+          <div class="industry-number">03</div>
+
+          <div class="industry-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M7 40V18l10 5V13l10 7V9l14 8v23H7zM7 40h34M15 31h4m6 0h4m6 0h3M15 37h4m6 0h4m6 0h3"/>
+            </svg>
+          </div>
+
+          <h3>Steel Industry</h3>
+
+          <p>
+            Industrial spare parts and components for steel production and related operations.
+          </p>
+
+          <a href="#contact" aria-label="Enquire about steel industry supply">
+            Enquire <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="industry-card industry-ceramic reveal">
+          <div class="industry-number">04</div>
+
+          <div class="industry-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M7 8h34v32H7zM24 8v32M7 24h34"/>
+              <path d="M12 13h7m10 0h7M12 30h7m10 0h7"/>
+            </svg>
+          </div>
+
+          <h3>Ceramic &amp; Tile Industry</h3>
+
+          <p>
+            Replacement parts and supply solutions for ceramic and tile production environments.
+          </p>
+
+          <a href="#contact" aria-label="Enquire about ceramic and tile industry supply">
+            Enquire <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+      </div>
     </div>
+  </section>
+
+  <!-- SUPPLY CAPABILITIES -->
+  <section class="section capabilities-section" id="capabilities">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="section-kicker">WHAT WE SOURCE</span>
+
+        <h2>
+          Our Supply <span class="gold-text">Capabilities</span>
+        </h2>
+
+        <p>
+          A focused range of industrial components and spare parts sourced to match your technical requirements.
+        </p>
+      </div>
+
+      <div class="capability-grid">
+
+        <article class="capability-card reveal">
+          <div class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M19 7h10v8H19zM15 15h18v8H15zM11 23h26v18H11zM17 29h14M17 35h8"/>
+              <path d="M24 3v4M7 32h4m26 0h4"/>
+            </svg>
+          </div>
+
+          <div class="capability-index">01 / COMPONENTS</div>
+          <h3>Mechanical Spare Parts</h3>
+          <p>
+            Industrial mechanical components and replacement parts for equipment and operational requirements.
+          </p>
+        </article>
+
+        <article class="capability-card reveal">
+          <div class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M19 5h10v12H19zM14 17h20v10H14zM19 27h10v16H19zM9 22h5m20 0h5M24 10v2M24 33v5"/>
+              <circle cx="24" cy="22" r="3"/>
+            </svg>
+          </div>
+
+          <div class="capability-index">02 / ELECTRICAL</div>
+          <h3>Electrical &amp; Instrumentation</h3>
+          <p>
+            Electrical components, control equipment and instrumentation items for industrial applications.
+          </p>
+        </article>
+
+        <article class="capability-card reveal">
+          <div class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 19h32v10H8zM14 14v5m20-5v5M14 29v5m20-5v5M24 8v6M19 8h10M18 34v6h12v-6"/>
+              <path d="M8 24h-4m40 0h-4"/>
+            </svg>
+          </div>
+
+          <div class="capability-index">03 / FLOW CONTROL</div>
+          <h3>Pumps, Valves &amp; Flow Control</h3>
+          <p>
+            Flow-control equipment, pumps, valves and related industrial components.
+          </p>
+        </article>
+
+        <article class="capability-card reveal">
+          <div class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="15"/>
+              <circle cx="24" cy="24" r="7"/>
+              <path d="M24 4v5m0 30v5M4 24h5m30 0h5M10 10l4 4m20 20 4 4m0-28-4 4M14 34l-4 4"/>
+            </svg>
+          </div>
+
+          <div class="capability-index">04 / TRANSMISSION</div>
+          <h3>Bearings &amp; Transmission</h3>
+          <p>
+            Bearings, power-transmission products and motion-related components.
+          </p>
+        </article>
+
+        <article class="capability-card reveal">
+          <div class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 15h32v18H8zM14 15V9h20v6M14 33v6h20v-6M18 21v6m6-6v6m6-6v6"/>
+              <path d="M4 24h4m32 0h4"/>
+            </svg>
+          </div>
+
+          <div class="capability-index">05 / FLUID POWER</div>
+          <h3>Hydraulic &amp; Pneumatic</h3>
+          <p>
+            Hydraulic and pneumatic parts, accessories and related system components.
+          </p>
+        </article>
+
+        <article class="capability-card reveal">
+          <div class="capability-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M6 40h36M10 40V19h28v21M15 19V9h18v10M18 25h12M18 31h12M24 9V5"/>
+              <path d="M5 14h5m28 0h5"/>
+            </svg>
+          </div>
+
+          <div class="capability-index">06 / MACHINERY</div>
+          <h3>Industrial Machinery Spare Parts</h3>
+          <p>
+            Replacement parts for industrial production machinery and related equipment.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section process-section" id="process">
+    <div class="container process-grid">
+
+      <div class="process-intro reveal">
+        <span class="section-kicker">HOW TO WORK WITH US</span>
+
+        <h2>
+          Start With Your <span class="gold-text">Requirement</span>
+        </h2>
+
+        <p>
+          Share the details of the part or equipment you are looking for. Clear technical information helps us understand your inquiry and assess the appropriate sourcing options.
+        </p>
+
+        <a class="btn btn-gold" href="#contact">
+          Submit Your Inquiry <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="process-steps">
+
+        <div class="process-step reveal">
+          <span class="step-no">01</span>
+          <div>
+            <h3>Send the Details</h3>
+            <p>
+              Provide a part number, product description, manufacturer reference, specifications and required quantity where available.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step reveal">
+          <span class="step-no">02</span>
+          <div>
+            <h3>Requirement Review</h3>
+            <p>
+              We review the information supplied to understand the product category and technical requirements.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-step reveal">
+          <span class="step-no">03</span>
+          <div>
+            <h3>Quotation &amp; Supply Discussion</h3>
+            <p>
+              We follow up with the relevant quotation or next steps for your industrial supply inquiry.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta-banner">
+    <div class="container cta-inner reveal">
+
+      <span class="section-kicker">INDUSTRIAL PROCUREMENT</span>
+
+      <h2>
+        Looking for a Reliable <span class="gold-text">Supply Partner?</span>
+      </h2>
+
+      <p>
+        Tell us what your operation needs. Send your inquiry to Fantastic Effort Trading LLC.
+      </p>
+
+      <a class="btn btn-gold" href="#contact">
+        Request a Quote <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+
+      <div class="contact-copy reveal">
+
+        <span class="section-kicker">CONTACT OUR TEAM</span>
+
+        <h2>
+          Let’s Discuss Your <span class="gold-text">Supply Needs</span>
+        </h2>
+
+        <p>
+          Send us an inquiry about industrial spare parts, components or equipment. Include technical details where possible so your request can be reviewed clearly.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon" aria-hidden="true">⌖</div>
+          <div>
+            <span>LOCATION</span>
+            <strong>Sultanate of Oman</strong>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon" aria-hidden="true">✆</div>
+          <div>
+            <span>WHATSAPP / PHONE</span>
+            <strong>
+              <a href="https://wa.me/96890646418" target="_blank" rel="noopener noreferrer">
+                +968 9064 6418
+              </a>
+            </strong>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon" aria-hidden="true">▤</div>
+          <div>
+            <span>COMPANY</span>
+            <strong>Fantastic Effort Trading LLC</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-card reveal">
+
+        <div class="contact-card-heading">
+          <span class="section-kicker">REQUEST A QUOTE</span>
+          <h3>Send an Industrial Inquiry</h3>
+          <p>Complete the form and continue to WhatsApp to send your request.</p>
+        </div>
+
+        <form id="inquiryForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="fullName">Full Name <span>*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required maxlength="100" />
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Your company name" maxlength="120" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" maxlength="160" />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Country code + number" maxlength="40" />
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="category">Product Category <span>*</span></label>
+
+              <select id="category" name="category" required>
+                <option value="" disabled selected>Select a category</option>
+                <option>Mechanical Spare Parts</option>
+                <option>Electrical &amp; Instrumentation</option>
+                <option>Pumps, Valves &amp; Flow Control</option>
+                <option>Bearings &amp; Transmission</option>
+                <option>Hydraulic &amp; Pneumatic</option>
+                <option>Industrial Machinery Spare Parts</option>
+                <option>Other Industrial Requirement</option>
+              </select>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="message">Requirement Details <span>*</span></label>
+
+              <textarea id="message" name="message" rows="5" placeholder="Please describe the item, part number, specifications, manufacturer reference and quantity..." required maxlength="2500"></textarea>
+            </div>
+
+          </div>
+
+          <button class="btn btn-primary form-submit" type="submit">
+            Continue to WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+
+          <p class="form-note" id="formNote" role="status" aria-live="polite">
+            Your details will be prepared as a WhatsApp message. You can review and send it in WhatsApp.
+          </p>
+
+          <noscript>
+            <p class="form-note">Please enable JavaScript to prepare your WhatsApp inquiry.</p>
+          </noscript>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="container footer-top">
+
+    <div class="footer-brand-col">
+
+      <a class="brand footer-brand" href="#home" aria-label="Fantastic home">
+        <span class="brand-main">FANTAS<span class="brand-accent">TIC</span></span>
+        <span class="brand-sub">FANTASTIC EFFORT TRADING LLC</span>
+      </a>
+
+      <p>
+        Industrial spare parts and equipment supply, with a focus on sourcing solutions for key industries in the Sultanate of Oman and the region.
+      </p>
+
+    </div>
+
     <div class="footer-col">
       <h4>Company</h4>
-      <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Our Network</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
+      <a href="#about">About Us</a>
+      <a href="#industries">Industries</a>
+      <a href="#capabilities">Products &amp; Supply</a>
+      <a href="#contact">Contact</a>
     </div>
+
     <div class="footer-col">
-      <h4>Support</h4>
-      <ul>
-        <li><a href="#">Track Shipment</a></li>
-        <li><a href="#">Documentation</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Terms of Service</a></li>
-      </ul>
+      <h4>Supply Categories</h4>
+      <a href="#capabilities">Mechanical Parts</a>
+      <a href="#capabilities">Electrical &amp; Instrumentation</a>
+      <a href="#capabilities">Pumps &amp; Valves</a>
+      <a href="#capabilities">Hydraulic &amp; Pneumatic</a>
     </div>
+
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <span>Sultanate of Oman</span>
+      <a href="https://wa.me/96890646418" target="_blank" rel="noopener noreferrer">
+        WhatsApp: +968 9064 6418
+      </a>
+      <a class="footer-quote" href="#contact">Send an Inquiry ↗</a>
+    </div>
+
   </div>
-  <div class="footer-bottom">
-    <p>© 2025 Fantastik General Trading L.L.C. All rights reserved.</p>
+
+  <div class="container footer-bottom">
+    <span>
+      © <span id="currentYear">2026</span> Fantastic Effort Trading LLC. All rights reserved.
+    </span>
+    <a href="#top">Back to Top ↑</a>
   </div>
+
 </footer>
 
-<!-- ============ JAVASCRIPT ============ -->
-<script>
-  // Navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
-  });
+<!-- FLOATING WHATSAPP -->
+<a class="whatsapp-float" href="https://wa.me/96890646418" target="_blank" rel="noopener noreferrer" aria-label="Contact Fantastic Effort Trading LLC on WhatsApp">
 
-  // Scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.02 3C8.9 3 3.1 8.75 3.1 15.82c0 2.28.6 4.5 1.75 6.45L3 29l6.93-1.8a13.1 13.1 0 0 0 6.08 1.5h.01c7.12 0 12.92-5.75 12.92-12.82A12.75 12.75 0 0 0 16.02 3Zm0 23.55h-.01a10.9 10.9 0 0 1-5.55-1.5l-.4-.24-4.11 1.07 1.1-3.98-.26-.41a10.67 10.67 0 0 1-1.65-5.67c0-5.98 4.9-10.85 10.9-10.85 2.9 0 5.63 1.13 7.68 3.18a10.75 10.75 0 0 1 3.2 7.66c0 5.98-4.9 10.84-10.9 10.84Zm5.98-8.12c-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.16-.22.33-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.16-1.4-.52-2.67-1.65-.99-.88-1.66-1.96-1.85-2.29-.19-.33-.02-.5.14-.66.15-.14.33-.38.5-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.88.41-.3.33-1.15 1.12-1.15 2.73s1.18 3.17 1.34 3.39c.16.22 2.32 3.53 5.63 4.95.79.34 1.4.55 1.88.7.79.25 1.5.21 2.07.13.63-.1 1.95-.8 2.23-1.56.27-.77.27-1.42.19-1.56-.08-.14-.3-.22-.63-.38Z"/>
+  </svg>
 
-  // Form submit handler
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('button[type="submit"]');
-    const original = btn.textContent;
-    btn.textContent = 'Message Sent ✓';
-    btn.style.background = '#1FAF57';
-    setTimeout(() => {
-      btn.textContent = original;
-      btn.style.background = '';
-      e.target.reset();
-    }, 3000);
-  }
-</script>
+</a>
 
 </body>
 </html>
