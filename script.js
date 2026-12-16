@@ -1,230 +1,251 @@
-/* ============================================
-   LUXORA — Main JavaScript
-   ============================================ */
+
+/* =========================================================
+   FANTASTIC — Fantastic Effort Trading LLC
+   Website interactions
+   ========================================================= */
 
 (function () {
-  'use strict';
+  "use strict";
 
-  /* ============ 1. NAVBAR SCROLL EFFECT ============ */
-  const navbar = document.getElementById('navbar');
+  const WHATSAPP_NUMBER = "96890646418";
 
-  function handleNavbarScroll() {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+  const navbar = document.getElementById("navbar");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const inquiryForm = document.getElementById("inquiryForm");
+  const formNote = document.getElementById("formNote");
+  const currentYear = document.getElementById("currentYear");
+
+  /* CURRENT YEAR */
+
+  if (currentYear) {
+    currentYear.textContent = String(new Date().getFullYear());
   }
 
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  handleNavbarScroll(); // run on page load
+  /* NAVBAR SCROLL EFFECT */
 
+  function updateNavbar() {
+    if (!navbar) return;
 
-  /* ============ 2. SCROLL REVEAL ANIMATION ============ */
-  const revealElements = document.querySelectorAll('.reveal');
+    navbar.classList.toggle(
+      "scrolled",
+      window.scrollY > 24
+    );
+  }
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, index * 60);
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  revealElements.forEach((el) => revealObserver.observe(el));
-
-
-  /* ============ 3. SMOOTH SCROLL FOR NAV LINKS ============ */
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href');
-      if (targetId === '#' || targetId === '') return;
-
-      const target = document.querySelector(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-      const navbarHeight = navbar.offsetHeight;
-      const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
-
-      window.scrollTo({
-        top: targetPosition,
-        behavior: 'smooth',
-      });
-    });
+  window.addEventListener("scroll", updateNavbar, {
+    passive: true
   });
 
+  updateNavbar();
 
-  /* ============ 4. NEWSLETTER FORM ============ */
-  const newsletterForm = document.querySelector('.newsletter-form');
+  /* MOBILE NAVIGATION */
 
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+  function closeMenu() {
+    if (!menuToggle || !navLinks) return;
 
-      const input = newsletterForm.querySelector('input');
-      const button = newsletterForm.querySelector('button');
-      const email = input.value.trim();
+    menuToggle.setAttribute("aria-expanded", "false");
 
-      // Simple email validation
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    menuToggle.setAttribute(
+      "aria-label",
+      "Open navigation menu"
+    );
 
-      if (!emailRegex.test(email)) {
-        button.textContent = 'Invalid email ✗';
-        button.style.background = 'linear-gradient(135deg, #d84a4a, #a82828)';
+    navLinks.classList.remove("is-open");
 
-        setTimeout(() => {
-          button.textContent = 'Subscribe';
-          button.style.background = '';
-        }, 2000);
+    document.body.classList.remove("menu-open");
+  }
+
+  if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", function () {
+
+      const isExpanded =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(!isExpanded)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isExpanded
+          ? "Open navigation menu"
+          : "Close navigation menu"
+      );
+
+      navLinks.classList.toggle(
+        "is-open",
+        !isExpanded
+      );
+
+      document.body.classList.toggle(
+        "menu-open",
+        !isExpanded
+      );
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
+      link.addEventListener("click", closeMenu);
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+
+    });
+
+    window.addEventListener("resize", function () {
+
+      if (window.innerWidth > 820) {
+        closeMenu();
+      }
+
+    });
+
+  }
+
+  /* SCROLL REVEAL ANIMATIONS */
+
+  const revealElements =
+    document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    revealElements.forEach(function (element) {
+
+      revealObserver.observe(element);
+
+    });
+
+  } else {
+
+    revealElements.forEach(function (element) {
+
+      element.classList.add("visible");
+
+    });
+
+  }
+
+  /* WHATSAPP INQUIRY FORM */
+
+  if (inquiryForm) {
+
+    inquiryForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!inquiryForm.reportValidity()) {
         return;
       }
 
-      // Success feedback
-      button.textContent = 'Subscribed ✓';
-      button.style.background = 'linear-gradient(135deg, #4ad86b, #28a848)';
-      input.value = '';
+      const formData = new FormData(inquiryForm);
 
-      setTimeout(() => {
-        button.textContent = 'Subscribe';
-        button.style.background = '';
-      }, 3000);
-    });
-  }
+      const fields = [
 
+        ["Name", formData.get("fullName")],
 
-  /* ============ 5. HERO SEARCH BAR ============ */
-  const heroSearch = document.querySelector('.hero-search');
+        ["Company", formData.get("company")],
 
-  if (heroSearch) {
-    const searchInput = heroSearch.querySelector('input');
-    const searchButton = heroSearch.querySelector('button');
+        ["Email", formData.get("email")],
 
-    function performSearch() {
-      const query = searchInput.value.trim();
-      if (!query) {
-        searchInput.focus();
+        ["Phone", formData.get("phone")],
+
+        ["Product Category", formData.get("category")],
+
+        ["Requirement Details", formData.get("message")]
+
+      ];
+
+      const message = [
+
+        "Hello Fantastic Effort Trading LLC,",
+
+        "I would like to submit an industrial supply inquiry.",
+
+        "",
+
+        ...fields.map(function (field) {
+
+          const value = String(
+            field[1] || ""
+          ).trim();
+
+          return value
+            ? field[0] + ": " + value
+            : "";
+
+        }).filter(Boolean),
+
+        "",
+
+        "Please let me know the next steps. Thank you."
+
+      ].join("\n");
+
+      const whatsappUrl =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+      const openedWindow = window.open(
+        whatsappUrl,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      if (!openedWindow) {
+
+        formNote.textContent =
+          "Your inquiry is ready. Open WhatsApp using this link: " +
+          whatsappUrl;
+
+        formNote.classList.remove("is-error");
+
+        formNote.classList.add("is-success");
+
         return;
+
       }
 
-      // Visual feedback (replace with real search logic)
-      searchButton.textContent = 'Searching…';
-      searchButton.disabled = true;
+      formNote.textContent =
+        "Your WhatsApp message is ready. Review the details and press Send in WhatsApp to submit your inquiry.";
 
-      setTimeout(() => {
-        searchButton.textContent = 'Search';
-        searchButton.disabled = false;
-        console.log('Searching for:', query);
-        // TODO: connect to your backend / search page
-      }, 900);
-    }
+      formNote.classList.remove("is-error");
 
-    searchButton.addEventListener('click', performSearch);
+      formNote.classList.add("is-success");
 
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        performSearch();
-      }
     });
+
   }
-
-
-  /* ============ 6. ANIMATED COUNTERS (Stats Section) ============ */
-  const statNumbers = document.querySelectorAll('.stat h3');
-
-  function animateCounter(el) {
-    const originalText = el.textContent;
-    const numericMatch = originalText.match(/[\d.]+/);
-
-    if (!numericMatch) return;
-
-    const targetValue = parseFloat(numericMatch[0]);
-    const suffix = originalText.replace(numericMatch[0], '');
-    const duration = 1800;
-    const startTime = performance.now();
-    const isDecimal = numericMatch[0].includes('.');
-
-    function updateCounter(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // easeOutQuart
-      const eased = 1 - Math.pow(1 - progress, 4);
-      const currentValue = targetValue * eased;
-
-      el.textContent = (isDecimal ? currentValue.toFixed(1) : Math.floor(currentValue)) + suffix;
-
-      if (progress < 1) {
-        requestAnimationFrame(updateCounter);
-      } else {
-        el.textContent = originalText;
-      }
-    }
-
-    requestAnimationFrame(updateCounter);
-  }
-
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  statNumbers.forEach((stat) => counterObserver.observe(stat));
-
-
-  /* ============ 7. CART BUTTON (placeholder) ============ */
-  const cartButton = document.querySelector('.icon-btn[aria-label="Cart"]');
-
-  if (cartButton) {
-    cartButton.addEventListener('click', () => {
-      // Placeholder for cart drawer
-      cartButton.style.transform = 'scale(0.9)';
-      setTimeout(() => {
-        cartButton.style.transform = '';
-      }, 150);
-    });
-  }
-
-
-  /* ============ 8. PRODUCT CARD TILT EFFECT (subtle) ============ */
-  const productCards = document.querySelectorAll('.product-card');
-
-  productCards.forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -3;
-      const rotateY = ((x - centerX) / centerX) * 3;
-
-      card.style.transform = `translateY(-8px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
-
-  /* ============ 9. LOG ============ */
-  console.log('%c LUXORA ', 'background: linear-gradient(135deg, #f4e4a6, #d4af37); color: #0a0a0a; font-size: 16px; font-weight: bold; padding: 6px 14px; border-radius: 4px;');
-  console.log('%c The World\'s Most Exclusive Marketplace ', 'color: #d4af37; font-size: 12px; letter-spacing: 2px;');
 
 })();
